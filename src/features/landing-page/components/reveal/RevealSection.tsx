@@ -30,6 +30,8 @@ export const RevealSection = ({
   const prefersReducedMotion = useEffectiveReducedMotion();
   const { isVisible, ref } = useIntersectionReveal<HTMLElement>({
     disabled: prefersReducedMotion,
+    rootMargin: surface === "flush" ? "14% 0px -6% 0px" : undefined,
+    threshold: surface === "flush" ? 0.06 : undefined,
   });
 
   return (

@@ -13,6 +13,15 @@ import type {
  */
 const GT_WORLD_SERIES_2026_VIDEOS: readonly TournamentVideo[] = [
   {
+    round: 6,
+    roundLabel: "Final",
+    youtubeId: "cHJHF8gGlaE",
+    circuit: "Manufacturers · Final mundial",
+    headline: "Los fabricantes, a por el título",
+    title:
+      "[Español] GT World Series 2026 | Final mundial | Manufacturers Cup | Gran final",
+  },
+  {
     round: 5,
     roundLabel: "R3",
     youtubeId: "dMm_K7PlL6g",

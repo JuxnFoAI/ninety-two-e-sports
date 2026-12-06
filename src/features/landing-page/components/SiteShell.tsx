@@ -8,6 +8,7 @@ import {
 
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Navbar } from "./navbar";
+import { SafeAreaEdgeBlur } from "./SafeAreaEdgeBlur";
 
 type SiteShellProps = {
   children: ReactNode;
@@ -56,6 +57,7 @@ export const SiteShell = ({
     <div className="relative min-h-dvh text-white">
       <SkipToMainLink />
       <BackgroundVideo />
+      <SafeAreaEdgeBlur />
       {behindContent}
 
       {/*

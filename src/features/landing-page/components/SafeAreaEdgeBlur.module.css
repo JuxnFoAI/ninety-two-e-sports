@@ -1,0 +1,61 @@
+.edge {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  background-color: rgb(0 0 0 / 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.edgeTop {
+  inset-inline: 0;
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.38),
+    rgb(0 0 0 / 0.12) 55%,
+    transparent
+  );
+}
+
+.edgeBottom {
+  inset-inline: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.42),
+    rgb(0 0 0 / 0.14) 60%,
+    transparent
+  );
+}
+
+.edgeLeft {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0.35),
+    rgb(0 0 0 / 0.1) 70%,
+    transparent
+  );
+}
+
+.edgeRight {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgb(0 0 0 / 0.35),
+    rgb(0 0 0 / 0.1) 70%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

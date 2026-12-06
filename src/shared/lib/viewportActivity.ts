@@ -1,15 +1,19 @@
 const subscribers = new Set<() => void>();
 
 let listening = false;
-let timer = 0;
+let frame = 0;
 
 const notify = (): void => {
-  window.clearTimeout(timer);
-  timer = window.setTimeout(() => {
+  if (frame !== 0) {
+    return;
+  }
+
+  frame = window.requestAnimationFrame(() => {
+    frame = 0;
     for (const subscriber of subscribers) {
       subscriber();
     }
-  }, 80);
+  });
 };
 
 const start = (): void => {
@@ -30,7 +34,10 @@ const stop = (): void => {
   }
 
   listening = false;
-  window.clearTimeout(timer);
+  if (frame !== 0) {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+  }
   window.removeEventListener("scroll", notify);
   window.removeEventListener("resize", notify);
   window.visualViewport?.removeEventListener("resize", notify);

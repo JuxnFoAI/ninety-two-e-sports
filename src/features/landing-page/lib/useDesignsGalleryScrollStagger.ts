@@ -11,12 +11,46 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CARD_SELECTOR = "[data-design-card]";
 
+type StaggerProfile = {
+  from: { y: number; autoAlpha: number };
+  stagger:
+    | number
+    | { amount: number; from: "start" | "end" | "center" | "edges" };
+  scrollTrigger: {
+    start: string;
+    end: string;
+    scrub: number;
+  };
+};
+
+const DESKTOP_STAGGER: StaggerProfile = {
+  from: { y: 64, autoAlpha: 0 },
+  stagger: 0.07,
+  scrollTrigger: {
+    start: "top 88%",
+    end: "bottom 55%",
+    scrub: 0.75,
+  },
+};
+
+/** Phones / tablets: first row should read at full strength as Diseños enters view. */
+const COARSE_STAGGER: StaggerProfile = {
+  from: { y: 40, autoAlpha: 0.55 },
+  stagger: { amount: 0.22, from: "start" },
+  scrollTrigger: {
+    start: "top 99%",
+    end: "top 38%",
+    scrub: 0.4,
+  },
+};
+
 /**
  * GSAP “stagger items in on scroll” — scrubbed reveal while the gallery scrolls through.
  */
 export const useDesignsGalleryScrollStagger = (
   rootRef: RefObject<HTMLElement | null>,
   enabled: boolean,
+  coarseLayout = false,
 ): void => {
   useLayoutEffect(() => {
     if (!enabled) {
@@ -36,19 +70,18 @@ export const useDesignsGalleryScrollStagger = (
       return undefined;
     }
 
+    const profile = coarseLayout ? COARSE_STAGGER : DESKTOP_STAGGER;
+
     let trigger: ScrollTrigger | undefined;
 
     const context = gsap.context(() => {
       const tween = gsap.from(cards, {
-        y: 64,
-        autoAlpha: 0,
-        stagger: 0.07,
+        ...profile.from,
+        stagger: profile.stagger,
         ease: "none",
         scrollTrigger: {
           trigger: root,
-          start: "top 88%",
-          end: "bottom 55%",
-          scrub: 0.75,
+          ...profile.scrollTrigger,
         },
       });
       trigger = tween.scrollTrigger;
@@ -84,5 +117,5 @@ export const useDesignsGalleryScrollStagger = (
       }
       context.revert();
     };
-  }, [enabled, rootRef]);
+  }, [coarseLayout, enabled, rootRef]);
 };

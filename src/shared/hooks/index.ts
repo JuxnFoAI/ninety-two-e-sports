@@ -4,5 +4,6 @@ export { COARSE_LAYOUT_QUERY, useMediaQuery } from "./useMediaQuery";
 export { useOverlayDialog } from "./useOverlayDialog";
 export { usePageTitle } from "./usePageTitle";
 export { usePrefersReducedMotion } from "./usePrefersReducedMotion";
+export { useSafeAreaInsets } from "./useSafeAreaInsets";
 export { useScrollLock } from "./useScrollLock";
 export { useScrolledPast } from "./useScrolledPast";

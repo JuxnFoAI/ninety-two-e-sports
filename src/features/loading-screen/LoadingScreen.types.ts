@@ -7,7 +7,7 @@
 export type LoaderVariant = "sculpt" | "classic";
 
 export interface LoadingScreenProps {
-  /** Classic animation duration in milliseconds. Default: 2000. */
+  /** Classic animation duration in milliseconds. Default: 1800. */
   duration?: number;
   /** Called once when the overlay begins fading and the site underneath can enter. */
   onFadeStart?: () => void;
