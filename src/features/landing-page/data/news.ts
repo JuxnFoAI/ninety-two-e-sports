@@ -2,6 +2,7 @@ import arieFichajePhoto from "@assets/noticias/arie-fichaje.jpg";
 import campeonesGtPulpiPhoto from "@assets/noticias/campeones-gt-pulpi.jpg";
 import campeonesPhoto from "@assets/noticias/campeones.jpg";
 import eframFichajePhoto from "@assets/noticias/efram-fichaje.jpg";
+import finalesMundialesGtwsPhoto from "@assets/noticias/finales-mundiales-gtws.jpg";
 import ignasiLligadasFichajePhoto from "@assets/noticias/ignasi-lligadas-fichaje.jpg";
 import lewisBurtonFichajePhoto from "@assets/noticias/lewis-burton-fichaje.jpg";
 import raceWeekPulpiPhoto from "@assets/noticias/race-week-pulpi.jpg";
@@ -13,6 +14,15 @@ import simoneBorgianniFichajePhoto from "@assets/noticias/simone-borgianni-ficha
 import type { NewsArticle } from "../types/news";
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
+  {
+    id: "finales-mundiales-gtws",
+    title: "NINETY TWO SE PREPARA PARA EL FINAL",
+    excerpt:
+      "Nuestro equipo está listo para disputar las finales mundiales de la GRAN TURISMO WORLD SERIES. Samuel Moreno demostrará con BMW sus excelentes habilidades y se encargará de poner la bandera española en lo más alto. Mateo Estevez volverá al ruedo con Lexus mostrando sus estrategias y Joao Pessoa no se rendirá y buscará meter a Volkswagen en zona de puntuación.\n\n¡Mucha suerte a todos!",
+    image: finalesMundialesGtwsPhoto,
+    imageAlt:
+      "Cartel de Ninety Two para las finales de la Gran Turismo World Series",
+  },
   {
     id: "simone-borgianni-fichaje",
     title: "Bienvenido Simone",

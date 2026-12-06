@@ -1,4 +1,7 @@
+import { useLayoutEffect, useState } from "react";
+
 import { useEffectiveReducedMotion } from "@/features/accessibility";
+import { shouldSkipRevealEntrance } from "@/shared/lib/revealVisibility";
 
 import { useRevealSection } from "./reveal/useRevealSection";
 import styles from "./SectionDisplayTitle.module.css";
@@ -31,7 +34,28 @@ export const SectionDisplayTitle = ({
 }: SectionDisplayTitleProps): JSX.Element => {
   const isVisible = useRevealSection();
   const prefersReducedMotion = useEffectiveReducedMotion();
+  const [skipEntrance, setSkipEntrance] = useState(false);
   const isDualSweep = sweep === "dual";
+
+  useLayoutEffect(() => {
+    if (!isVisible || prefersReducedMotion) {
+      setSkipEntrance(false);
+      return;
+    }
+
+    const heading = document.getElementById(id);
+    if (!heading) {
+      setSkipEntrance(false);
+      return;
+    }
+
+    setSkipEntrance(
+      shouldSkipRevealEntrance(
+        heading.getBoundingClientRect(),
+        window.innerHeight,
+      ),
+    );
+  }, [id, isVisible, prefersReducedMotion]);
 
   const labelMotionClass =
     reveal === "slideLeft" ? styles.labelSlide : styles.labelClipUp;
@@ -57,7 +81,7 @@ export const SectionDisplayTitle = ({
             isDualSweep ? styles.labelDualSweep : ""
           } ${labelMotionClass} ${
             isVisible
-              ? prefersReducedMotion
+              ? prefersReducedMotion || skipEntrance
                 ? `${styles.labelVisible} ${
                     isDualSweep ? styles.labelVisibleDual : ""
                   }`

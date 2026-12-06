@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
 import { useEffectiveReducedMotion } from "@/features/accessibility";
+import { COARSE_LAYOUT_QUERY, useMediaQuery } from "@/shared/hooks";
 
 import { TEAM_DESIGNS } from "../../data/designs";
 import { useDesignsGalleryScrollStagger } from "../../lib/useDesignsGalleryScrollStagger";
@@ -36,10 +37,11 @@ const DesignCard = ({ design, onOpen }: DesignCardProps): JSX.Element => (
 
 export const DesignsGallery = (): JSX.Element => {
   const prefersReducedMotion = useEffectiveReducedMotion();
+  const coarseLayout = useMediaQuery(COARSE_LAYOUT_QUERY);
   const gridRef = useRef<HTMLDivElement>(null);
   const [activeDesign, setActiveDesign] = useState<TeamDesign | null>(null);
 
-  useDesignsGalleryScrollStagger(gridRef, !prefersReducedMotion);
+  useDesignsGalleryScrollStagger(gridRef, !prefersReducedMotion, coarseLayout);
 
   return (
     <>
