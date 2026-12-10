@@ -1,0 +1,12 @@
+---
+description: Baseline target for modern web platform APIs (Chrome Modern Web Guidance)
+alwaysApply: true
+---
+
+# Baseline target
+
+**Baseline target for this project: Baseline 2024.**
+
+Stack: React 18, Vite, React Router, Tailwind CSS 4 (Ninety Two E-Sports).
+
+When implementing HTML/CSS/clientside JS—especially with the `modern-web-guidance` skill—prefer Baseline 2024–aligned APIs and documented fallbacks over legacy libraries or obsolete patterns.
