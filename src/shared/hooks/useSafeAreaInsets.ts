@@ -42,7 +42,9 @@ const readSafeAreaInsets = (): SafeAreaInsets => {
 
 /** Live safe-area insets from the browser; zero on desktops and classic phones. */
 export const useSafeAreaInsets = (): SafeAreaInsets => {
-  const [insets, setInsets] = useState<SafeAreaInsets>(() => readSafeAreaInsets());
+  const [insets, setInsets] = useState<SafeAreaInsets>(() =>
+    readSafeAreaInsets(),
+  );
 
   useEffect(() => {
     const sync = (): void => {
