@@ -10,10 +10,10 @@ Steer implementations and reviews toward **MDN Baseline 2024** and native platfo
 
 ## Division of labor with Modern Web Guidance
 
-| Skill | Role |
-| ----- | ---- |
+| Skill                                                             | Role                                                                                                                                                     |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`modern-web-guidance`** (`.agents/skills/modern-web-guidance/`) | **First** for HTML/CSS/clientside UI: `npx -y modern-web-guidance@latest search` → `retrieve` for platform patterns (dialogs, forms, motion, CWV, etc.). |
-| **`modern-code-practices`** (this skill) | Static baseline, stack conventions, review checklist, and **Python** when it appears. Does not replace MWG for deep UI platform guides. |
+| **`modern-code-practices`** (this skill)                          | Static baseline, stack conventions, review checklist, and **Python** when it appears. Does not replace MWG for deep UI platform guides.                  |
 
 If both apply: run MWG search/retrieve for the UI capability, then align with this skill’s stack and Baseline rules.
 

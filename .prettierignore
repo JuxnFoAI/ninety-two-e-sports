@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# Vendored agent skills (CLI-installed; do not reformat on update)
+.agents
