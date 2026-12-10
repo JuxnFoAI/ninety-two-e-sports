@@ -11,10 +11,6 @@ export const MobileBottomBlur = (): JSX.Element | null => {
   }
 
   return (
-    <div
-      className={styles.bar}
-      style={{ height: bottom }}
-      aria-hidden="true"
-    />
+    <div className={styles.bar} style={{ height: bottom }} aria-hidden="true" />
   );
 };

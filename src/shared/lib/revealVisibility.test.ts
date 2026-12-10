@@ -53,6 +53,8 @@ describe("isRevealTargetVisible", () => {
     const viewportHeight = 700;
     const designs = rect(9000, 120, 390);
 
-    expect(isRevealTargetVisible(designs, 390, viewportHeight, 0.12)).toBe(true);
+    expect(isRevealTargetVisible(designs, 390, viewportHeight, 0.12)).toBe(
+      true,
+    );
   });
 });

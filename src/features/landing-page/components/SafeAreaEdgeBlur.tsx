@@ -20,16 +20,10 @@ export const SafeAreaEdgeBlur = (): JSX.Element | null => {
   return (
     <div aria-hidden>
       {top > 0 ? (
-        <div
-          className={edgeClasses(styles.edgeTop)}
-          style={{ height: top }}
-        />
+        <div className={edgeClasses(styles.edgeTop)} style={{ height: top }} />
       ) : null}
       {left > 0 ? (
-        <div
-          className={edgeClasses(styles.edgeLeft)}
-          style={{ width: left }}
-        />
+        <div className={edgeClasses(styles.edgeLeft)} style={{ width: left }} />
       ) : null}
       {right > 0 ? (
         <div

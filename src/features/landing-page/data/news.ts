@@ -9,11 +9,20 @@ import raceWeekPulpiPhoto from "@assets/noticias/race-week-pulpi.jpg";
 import resultsNationsRd2Photo from "@assets/noticias/results-nations-rd-2.jpg";
 import rondaSingapurPhoto from "@assets/noticias/ronda-singapur.jpg";
 import samuMorenoNationsPhoto from "@assets/noticias/samu-moreno-nations.jpg";
+import samuWorldChampionPhoto from "@assets/noticias/samu-world-champion.jpg";
 import simoneBorgianniFichajePhoto from "@assets/noticias/simone-borgianni-fichaje.jpg";
 
 import type { NewsArticle } from "../types/news";
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
+  {
+    id: "samu-world-champion",
+    title: "Samu Moreno campeón mundial",
+    excerpt:
+      "Tras una temporada de altibajos, Samu Moreno consigue el título mundial ante todo pronóstico de la MANUFACTURERS CUP con BMW, mostrando todo un ritmo bestial, alcanzando las primeras posiciones en cada carrera, un título que no solo le pertenece a él, sino también a sus compañeros.",
+    image: samuWorldChampionPhoto,
+    imageAlt: "Samuel Moreno campeón mundial",
+  },
   {
     id: "finales-mundiales-gtws",
     title: "NINETY TWO SE PREPARA PARA EL FINAL",
